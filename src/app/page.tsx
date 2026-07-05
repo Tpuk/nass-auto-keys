@@ -152,7 +152,7 @@ export default function Home() {
           <div className="gallery">
             {gallery.map(([title, text, image]) => (
               <div className="gallery-item" key={title}>
-                <img src={image} alt={title} />
+                <a href={image} target="_blank" rel="noopener noreferrer"><img src={image} alt={title} /></a>
                 <div className="gallery-caption"><b>{title}</b><span className="muted">{text}</span></div>
               </div>
             ))}
