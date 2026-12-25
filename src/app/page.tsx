@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
+import { servicesPages, cases, SITE_URL } from "@/lib/site";
 import KeyRequestForm from "@/components/KeyRequestForm";
+
+export const metadata: Metadata = {
+  openGraph: {
+    title: "Nass Auto Keys | Автоключар Стара Загора",
+    description: "Професионални автоключарски услуги, имобилайзери, диагностика и автомобилна електроника.",
+    url: "/", locale: "bg_BG", type: "website", siteName: "Nass Auto Keys"
+  }
+};
 
 const services = [
   ["🔑", "Изработка и програмиране на ключове", "Резервни ключове, сгъваеми ключове, транспондери, smart key и keyless системи за повечето марки автомобили."],
@@ -20,20 +30,21 @@ const googleMapsEmbedUrl =
   "https://www.google.com/maps?q=Nass%20Auto%20Keys%20Stara%20Zagora&output=embed";
 
 const gallery = [
-  ["Mercedes EIS/EZS", "Програмиране и диагностика на ключове", "/gallery/gallery-1.jpg"],
-  ["BMW CAS/FEM/BDC", "Добавяне и възстановяване на ключове", "/gallery/gallery-2.jpg"],
-  ["VAG MQB/BCM2", "Модерни имобилайзерни системи", "/gallery/gallery-3.jpg"],
-  ["PSA BSI/ECU", "Синхронизация и IMMO решения", "/gallery/gallery-4.jpg"],
-  ["Аварийно отключване", "Без повреди по автомобила", "/gallery/gallery-5.jpg"],
-  ["Ремонт на ключове", "Електроника, бутони и корпуси", "/gallery/gallery-6.jpg"],
-  ["Диагностика", "Точна проверка на системите", "/gallery/gallery-7.jpg"],
-  ["Работа на място", "Мобилен сервиз при клиента", "/gallery/gallery-8.jpg"]
+  ["Mercedes EIS/EZS", "Проверка на електронен контактен модул и инфрачервен ключ на работна маса.", "/gallery/gallery-1.jpg"],
+  ["BMW електронни модули", "Работа с автомобилна електроника и специализирана диагностична апаратура.", "/gallery/gallery-2.jpg"],
+  ["VAG / Škoda", "Изработка и проверка на автомобилен ключ и работа с ключова електроника.", "/gallery/gallery-3.jpg"],
+  ["Renault Master – ECU", "Работа с двигателен компютър Bosch и автомобилна електроника.", "/gallery/gallery-4.jpg"],
+  ["BMW – аварийно отключване", "Професионална мобилна автоключарска услуга.", "/gallery/gallery-5.jpg"],
+  ["Ремонт на ключове", "Прецизна работа по платка с професионални инструменти.", "/gallery/gallery-6.jpg"],
+  ["Mercedes – диагностика", "Компютърна диагностика и проверка на автомобилни системи.", "/gallery/gallery-7.jpg"],
+  ["Ford Mustang – диагностика", "Работа с автомобилна електроника и диагностични системи.", "/gallery/gallery-8.jpg"]
 ];
 
 
 export default function Home() {
   return (
     <>
+      <link rel="canonical" href={`${SITE_URL}/`} />
       <nav className="nav">
         <div className="container nav-inner">
           <a className="logo" href="#top" aria-label="Nass Auto Keys">
@@ -57,7 +68,7 @@ export default function Home() {
           <div>
             <span className="badge">24/7 при спешни случаи</span>
             <h1><span className="grad">Автоключарски услуги</span><br />в Стара Загора и региона</h1>
-            <p className="lead">Nass Auto Keys предлага изработка и програмиране на автомобилни ключове, аварийно отключване, ремонт на ключове, имобилайзер решения, диагностика и работа по автомобилна електроника в Стара Загора и региона.</p>
+            <p className="lead">Nass Auto Keys предлага изработка и програмиране на автомобилни ключове, аварийно отключване, ремонт на ключове, имобилайзер решения, диагностика и работа по автомобилна електроника в Стара Загора и региона. При възможност работим на място при клиента – без репатрак.</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#request">Изпрати запитване</a>
               <a className="btn btn-outline" href="tel:+359878441442">0878 441 442</a>
@@ -106,6 +117,23 @@ export default function Home() {
                 <p className="muted">{text}</p>
               </article>
             ))}
+          </div>
+          <div className="service-links">
+            <h3>Подробно за услугите</h3>
+            <div className="grid grid-service-links">
+              {servicesPages.map((service) => (
+                <a className="card link-card service-link" key={service.slug} href={`/${service.slug}`}>
+                  <h3>{service.label}</h3>
+                  <p className="muted">{service.summary}</p>
+                  <span className="text-link">Виж услугата →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="courier-note">
+            <h3>Приемаме електронни модули по куриер от цяла България</h3>
+            <p className="muted">Изпратете ни запитване с модела на автомобила и номера на модула. След предварителна консултация ще уточним дали може да се извърши ремонт, клониране или адаптация без присъствие на автомобила.</p>
+            <a className="btn btn-outline" href="/klonirane-na-kompyutri">Условия за изпращане по куриер</a>
           </div>
         </div>
       </section>
@@ -156,6 +184,19 @@ export default function Home() {
                 <div className="gallery-caption"><b>{title}</b><span className="muted">{text}</span></div>
               </div>
             ))}
+          </div>
+          <div className="real-cases">
+            <h3>Реални случаи от нашата практика</h3>
+            <div className="grid grid-2">
+              {cases.map((item) => (
+                <article className="card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.problem}</p>
+                  <p><b>Резултат:</b> {item.result}</p>
+                  <a className="text-link" href={`/${item.service}`}>Свързана услуга →</a>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -209,6 +250,8 @@ export default function Home() {
             <ul className="list">
               <li>Телефон: 0878 441 442</li>
               <li>Имейл: autokeys.stz@gmail.com</li>
+              <li>Адрес: ул. Братя Жекови 62, вх. Г, Стара Загора</li>
+              <li>Приемаме електронни модули по куриер от цяла България след предварителна уговорка.</li>
               <li>Район: Стара Загора, Казанлък, Раднево, Чирпан, Нова Загора</li>
               <li>Мобилен автоключар при необходимост</li>
               <li>Facebook: <a href={facebookUrl} target="_blank" rel="noopener noreferrer">Nass Auto Keys</a></li>
@@ -240,7 +283,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="float">
+      <div className="float" role="navigation" aria-label="Бързи контакти">
         <a href="tel:+359878441442" aria-label="Обади се"><span>📞</span><small>Телефон</small></a>
         <a href={viberUrl} aria-label="Viber"><span>V</span><small>Viber</small></a>
         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span>💬</span><small>WhatsApp</small></a>

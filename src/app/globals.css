@@ -98,3 +98,38 @@ textarea { min-height:120px; resize:vertical; }
 .map-actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
 .link-card { color:inherit; text-decoration:none; display:block; }
 .link-card:hover { color:inherit; transform:translateY(-3px); }
+
+/* SEO service pages and mobile-safe contact navigation. */
+.service-links, .real-cases { margin-top: 40px; }
+.service-links > h3, .real-cases > h3, .courier-note > h3 { font-size: 24px; margin: 0 0 16px; }
+.grid-service-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.service-link { display:flex; flex-direction:column; gap:4px; }
+.service-link .text-link { margin-top:auto; }
+.text-link { color:var(--cyan); font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+.courier-note { margin-top:24px; border:1px solid rgba(54,215,255,.28); border-radius:22px; background:rgba(54,215,255,.05); padding:24px; }
+.service-hero h1 { font-size:clamp(34px, 4.2vw, 61px); line-height:1.04; overflow-wrap:anywhere; }
+.service-image { margin:0; border:1px solid var(--line); border-radius:22px; padding:16px; }
+.service-image img { display:block; width:100%; max-height:430px; object-fit:contain; border-radius:14px; }
+.service-image figcaption { margin-top:12px; }
+.hero-grid > *, .form-wrap > *, .grid > * { min-width:0; }
+#request-form, #services, #request, #gallery, #contacts, #reviews { scroll-margin-top:88px; }
+@media (max-width: 1150px) {
+  .grid-service-links { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+/* On screen widths without enough side-gutter space, place all quick contacts
+   in normal document flow instead of covering text or form fields. */
+@media (max-width: 1520px) {
+  .float { position:static; flex-direction:row; flex-wrap:wrap; justify-content:center; padding:14px 16px; gap:8px; background:var(--bg); border-top:1px solid var(--line); }
+  .float a { height:46px; min-width:46px; font-size:19px; box-shadow:none; }
+}
+@media (max-width: 520px) {
+  .grid-service-links { grid-template-columns:1fr; }
+  .nav-inner { gap:8px; }
+  .nav .btn { flex-shrink:0; padding:10px 12px; font-size:13px; }
+  .logo { gap:8px; letter-spacing:0; font-size:14px; }
+  .logo-img { width:42px; height:42px; border-radius:12px; }
+  .logo small { font-size:11px; }
+  .hero h1 { font-size:clamp(34px, 10vw, 48px); overflow-wrap:anywhere; }
+  .form { padding:16px; }
+  .float a { width:46px; min-width:46px; padding:0; }
+}
